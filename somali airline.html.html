@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somali Airlines – Fly the Horn of Africa</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- GLOBAL RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --somali-blue: #0b3b6f;      /* deep ocean blue */
+      --somali-sky: #1e7bb7;        /* sky blue */
+      --somali-sand: #f5e7d3;       /* warm sand */
+      --somali-gold: #e6b422;       /* gold accent */
+      --somali-white: #ffffff;
+      --somali-dark: #1e2a36;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
+      --border-radius: 20px;
+    }
+
+    body {
+      background-color: #f9fbfd;
+      color: var(--somali-dark);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- UTILITIES ---------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--somali-gold);
+      color: var(--somali-dark);
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.3);
+    }
+
+    .btn:hover {
+      background: #d6a51a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(230, 180, 34, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--somali-white);
+      color: var(--somali-white);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--somali-white);
+      color: var(--somali-blue);
+      border-color: var(--somali-white);
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    .navbar {
+      background: var(--somali-white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--somali-blue);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--somali-white);
+      font-size: 24px;
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      color: var(--somali-blue);
+    }
+
+    .logo-text span {
+      color: var(--somali-gold);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--somali-dark);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--somali-sky);
+    }
+
+    .nav-cta {
+      background: var(--somali-blue);
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 40px;
+    }
+
+    .nav-cta:hover {
+      background: var(--somali-sky);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      background: none;
+      border: none;
+      color: var(--somali-blue);
+      cursor: pointer;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      background: linear-gradient(105deg, #0b3b6f 0%, #165a8f 100%), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0MCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxNDQwIDYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCAwaDE0NDB2NjAwSDB6IiBmaWxsPSIjMGIzYjZmIi8+PHBhdGggZD0iTTAgMGwxNDQwIDYwMEgwVjB6IiBmaWxsPSIjMTY1YThmIiBmaWxsLW9wYWNpdHk9IjAuNiIvPjwvc3ZnPg==');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 80px 0 100px;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.15);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--somali-gold);
+      border-bottom: 4px solid var(--somali-gold);
+      padding-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- FLIGHT SEARCH CARD ---------- */
+    .search-section {
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-card {
+      background: var(--somali-white);
+      border-radius: 32px;
+      box-shadow: var(--shadow-md);
+      padding: 32px 36px;
+    }
+
+    .search-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--somali-blue);
+    }
+
+    .search-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .field {
+      flex: 1 1 160px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b7a8a;
+      margin-bottom: 8px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e2e9f0;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      background: #f9fbfd;
+      transition: all 0.2s;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--somali-sky);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(30, 123, 183, 0.1);
+    }
+
+    .search-btn {
+      background: var(--somali-gold);
+      color: var(--somali-dark);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.4);
+    }
+
+    .search-btn i {
+      font-size: 1.1rem;
+    }
+
+    .search-btn:hover {
+      background: #d6a51a;
+      transform: scale(1.02);
+    }
+
+    /* ---------- DESTINATIONS ---------- */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: #5b6f7e;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .destinations {
+      padding: 80px 0 60px;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    .dest-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      border: 1px solid #edf2f7;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.15);
+    }
+
+    .dest-img {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.4rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .dest-info {
+      padding: 20px;
+    }
+
+    .dest-info h4 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .dest-info p {
+      color: #5b6f7e;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--somali-blue);
+      font-size: 1.2rem;
+    }
+
+    .price small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #8a9aa8;
+    }
+
+    .dest-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dest-footer i {
+      color: var(--somali-gold);
+      font-size: 1.2rem;
+    }
+
+    /* ---------- ABOUT / WHY US ---------- */
+    .about {
+      background: var(--somali-blue);
+      color: white;
+      padding: 80px 0;
+      border-radius: 40px;
+      margin: 40px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .about h2 i {
+      color: var(--somali-gold);
+      margin-right: 12px;
+    }
+
+    .about p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .feature-list i {
+      background: rgba(255, 255, 255, 0.15);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--somali-gold);
+      font-size: 1.2rem;
+    }
+
+    .about-stats {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--somali-gold);
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      opacity: 0.9;
+      text-align: right;
+    }
+
+    /* ---------- NEWSLETTER ---------- */
+    .newsletter {
+      padding: 60px 0;
+    }
+
+    .newsletter-box {
+      background: #eef4f9;
+      border-radius: 40px;
+      padding: 56px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .newsletter-box h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--somali-blue);
+    }
+
+    .newsletter-box p {
+      color: #4e6376;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 16px 24px;
+      border-radius: 60px;
+      border: 1.5px solid #d0dfe9;
+      background: white;
+      min-width: 280px;
+      font-size: 1rem;
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--somali-sky);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--somali-dark);
+      color: #ccdce9;
+      padding: 60px 0 30px;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      margin: 20px 0;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      max-width: 300px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .footer-social a:hover {
+      background: var(--somali-gold);
+      color: var(--somali-dark);
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul a {
+      color: #b3c9db;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--somali-gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero {
+        padding: 60px 0 80px;
+        border-radius: 0 0 24px 24px;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .search-card {
+        padding: 24px;
+      }
+      .search-fields {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-btn {
+        justify-content: center;
+      }
+      .newsletter-box {
+        padding: 36px 24px;
+        flex-direction: column;
+        text-align: center;
+      }
+      .newsletter-form {
+        justify-content: center;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .logo-text {
+        font-size: 1.3rem;
+      }
+      .stat-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .stat-label {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fas fa-plane"></i></div>
+      <div class="logo-text">Somali<span>Air</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-star"></i> Somalia's national carrier</div>
+      <h1>Fly the <span>Horn of Africa</span> with pride</h1>
+      <p>Direct connections to Mogadishu, Hargeisa, Bosaso, and beyond. Experience warm Somali hospitality at 35,000 feet.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn"><i class="fas fa-ticket-alt"></i> Book a flight</a>
+        <a href="#destinations" class="btn btn-outline">Explore destinations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLIGHT SEARCH ========== -->
+<div class="search-section">
+  <div class="container">
+    <div class="search-card">
+      <h3><i class="fas fa-search" style="color: var(--somali-sky);"></i> Find your next flight</h3>
+      <div class="search-fields">
+        <div class="field">
+          <label><i class="fas fa-plane-departure"></i> From</label>
+          <input type="text" placeholder="Mogadishu (MGQ)" value="Mogadishu (MGQ)">
+        </div>
+        <div class="field">
+          <label><i class="fas fa-plane-arrival"></i> To</label>
+          <input type="text" placeholder="Hargeisa (HGA)" value="Hargeisa (HGA)">
+        </div>
+        <div class="field">
+          <label><i class="fas fa-calendar-alt"></i> Departure</label>
+          <input type="date" value="2025-06-15">
+        </div>
+        <div class="field">
+          <label><i class="fas fa-user"></i> Passengers</label>
+          <select>
+            <option>1 Adult</option>
+            <option>2 Adults</option>
+            <option>1 Adult, 1 Child</option>
+            <option>2 Adults, 2 Children</option>
+          </select>
+        </div>
+        <button class="search-btn"><i class="fas fa-arrow-right"></i> Search</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DESTINATIONS ========== -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <h2 class="section-title">Popular destinations</h2>
+    <p class="section-sub">From the coast of Mogadishu to the mountains of Hargeisa — discover Somalia.</p>
+    <div class="destination-grid">
+      <!-- Mogadishu -->
+      <div class="dest-card">
+        <div class="dest-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580745294621-26c9e0e1c5c0?auto=format&fit=crop&w=600&q=80');">Mogadishu</div>
+        <div class="dest-info">
+          <h4>Mogadishu</h4>
+          <p>Capital city · white sandy beaches</p>
+          <div class="dest-footer">
+            <span class="price">$189 <small>one-way</small></span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+      <!-- Hargeisa -->
+      <div class="dest-card">
+        <div class="dest-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580745294621-26c9e0e1c5c0?auto=format&fit=crop&w=600&q=80');">Hargeisa</div>
+        <div class="dest-info">
+          <h4>Hargeisa</h4>
+          <p>Peaceful oasis · cultural hub</p>
+          <div class="dest-footer">
+            <span class="price">$159 <small>one-way</small></span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+      <!-- Bosaso -->
+      <div class="dest-card">
+        <div class="dest-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580745294621-26c9e0e1c5c0?auto=format&fit=crop&w=600&q=80');">Bosaso</div>
+        <div class="dest-info">
+          <h4>Bosaso</h4>
+          <p>Port city · gateway to the Red Sea</p>
+          <div class="dest-footer">
+            <span class="price">$209 <small>one-way</small></span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+      <!-- Kismayo -->
+      <div class="dest-card">
+        <div class="dest-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580745294621-26c9e0e1c5c0?auto=format&fit=crop&w=600&q=80');">Kismayo</div>
+        <div class="dest-info">
+          <h4>Kismayo</h4>
+          <p>Southern charm · Indian Ocean views</p>
+          <div class="dest-footer">
+            <span class="price">$179 <small>one-way</small></span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT / WHY US ========== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h2><i class="fas fa-feather-alt"></i> The spirit of Somalia, in the skies</h2>
+        <p>SomaliAir connects the Somali people with the world. Our modern fleet, experienced crew, and authentic hospitality make every journey memorable.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Direct flights to 12+ Somali cities</li>
+          <li><i class="fas fa-check"></i> Halal meals & Somali tea on board</li>
+          <li><i class="fas fa-check"></i> 24/7 customer support in Somali & English</li>
+          <li><i class="fas fa-check"></i> Safe, reliable, and on-time</li>
+        </ul>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-number">2.4M+</span>
+          <span class="stat-label">Passengers flown annually</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">98.7%</span>
+          <span class="stat-label">On-time performance</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Destinations across Somalia</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.8</span>
+          <span class="stat-label">Customer rating (out of 5)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="newsletter" id="contact">
+  <div class="container">
+    <div class="newsletter-box">
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>Get exclusive deals and route updates straight to your inbox.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn" style="background: var(--somali-blue); color: white; box-shadow: none;">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color: white;">
+          <div class="logo-icon" style="background: var(--somali-gold); color: var(--somali-dark);"><i class="fas fa-plane"></i></div>
+          <div class="logo-text" style="color: white;">Somali<span style="color: var(--somali-gold);">Air</span></div>
+        </a>
+        <p>Proudly Somali. Connecting the Horn of Africa with the world since 2012.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Book</h4>
+        <ul>
+          <li><a href="#">Flights</a></li>
+          <li><a href="#">Group booking</a></li>
+          <li><a href="#">Manage booking</a></li>
+          <li><a href="#">Flight status</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Fleet</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Baggage</a></li>
+          <li><a href="#">Special assistance</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Somali Airlines. All rights reserved.</span>
+      <span><i class="fas fa-globe"></i> English · Soomaali</span>
+    </div>
+  </div>
+</footer>
+
+<!-- simple mobile menu toggle (optional interaction) -->
+<script>
+  document.querySelector('.menu-toggle')?.addEventListener('click', function() {
+    const nav = document.querySelector('.nav-links');
+    if (nav.style.display === 'flex') {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = '72px';
+      nav.style.left = '0';
+      nav.style.width = '100%';
+      nav.style.background = 'white';
+      nav.style.padding = '24px';
+      nav.style.boxShadow = '0 20px 30px rgba(0,0,0,0.1)';
+      nav.style.borderRadius = '0 0 20px 20px';
+      nav.style.zIndex = '99';
+    }
+  });
+</script>
+
+</body>
+</html>
